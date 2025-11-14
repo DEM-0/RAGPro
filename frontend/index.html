@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG知识库系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 RAG知识库系统</h1>
+            <p class="subtitle">基于检索增强生成的知识问答系统</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 文档上传区域 -->
+            <section class="upload-section">
+                <h2>📄 上传文档</h2>
+                <div class="upload-area">
+                    <input type="file" id="fileInput" accept=".docx" style="display: none;">
+                    <button id="selectFileBtn" class="btn btn-primary">选择Word文档 (.docx)</button>
+                    <span id="fileName" class="file-name"></span>
+                </div>
+                <button id="uploadBtn" class="btn btn-success" disabled>上传并索引</button>
+                <div id="uploadStatus" class="status-message"></div>
+            </section>
+
+            <!-- 查询区域 -->
+            <section class="query-section">
+                <h2>💬 查询知识库</h2>
+                <div class="query-input-area">
+                    <textarea 
+                        id="queryInput" 
+                        placeholder="请输入您的问题..."
+                        rows="3"
+                    ></textarea>
+                    <div class="query-controls">
+                        <label>
+                            检索文档块数量: 
+                            <input type="number" id="topK" value="3" min="1" max="10" style="width: 60px;">
+                        </label>
+                        <button id="queryBtn" class="btn btn-primary" disabled>查询</button>
+                    </div>
+                </div>
+                <div id="queryStatus" class="status-message"></div>
+            </section>
+
+            <!-- 结果显示区域 -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>📊 查询结果</h2>
+                
+                <!-- AI回答 -->
+                <div class="result-card answer-card">
+                    <h3>🤖 AI回答</h3>
+                    <div id="answerContent" class="answer-content"></div>
+                </div>
+
+                <!-- 检索到的文档片段 -->
+                <div class="result-card chunks-card">
+                    <h3>📚 相关文档片段</h3>
+                    <div id="chunksContent" class="chunks-content"></div>
+                </div>
+            </section>
+
+            <!-- 系统状态 -->
+            <section class="status-section">
+                <h2>ℹ️ 系统状态</h2>
+                <div id="systemStatus" class="status-info">
+                    <p>正在加载...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
